@@ -1,36 +1,34 @@
-﻿Console.Write("Първо число: ");
-double a = double.Parse(Console.ReadLine()!);
+using System.Globalization;
+
+double a = ReadNumber("Първо число: ");
 
 Console.Write("Операция (+ - * /): ");
-string op = Console.ReadLine()!;
+string op = Console.ReadLine()?.Trim() ?? "";
 
-Console.Write("Второ число: ");
-double b = double.Parse(Console.ReadLine()!);
+double b = ReadNumber("Второ число: ");
 
-
-if (op == "+")
+string message = op switch
 {
-   Console.WriteLine($"Сбор: {a + b}");
-}
+    "+" => $"Сбор: {a + b}",
+    "-" => $"Изваждане: {a - b}",
+    "*" => $"Умножение: {a * b}",
+    "/" when b == 0 => "Не може да се дели на 0.",
+    "/" => $"Деление: {a / b}",
+    _ => $"Непозната операция: \"{op}\""
+};
 
-if (op == "-")
-{
-   Console.WriteLine($"Izvajdane: {a - b}");
-}
+Console.WriteLine(message);
 
-if (op == "*")
+static double ReadNumber(string prompt)
 {
-   Console.WriteLine($"Umnojenie: {a * b}");
-}
+    while (true)
+    {
+        Console.Write(prompt);
+        string input = (Console.ReadLine() ?? "").Replace(',', '.');
 
-if (op == "/")
-{
-   if (b == 0)
-   {
-      Console.WriteLine("Ne moje na 0 da se deli");
-   }
-   else
-   {
-      Console.WriteLine($"Delenie: {a / b}");
-   }
+        if (double.TryParse(input, NumberStyles.Float, CultureInfo.InvariantCulture, out double value))
+            return value;
+
+        Console.WriteLine("Невалидно число, опитай пак.");
+    }
 }
