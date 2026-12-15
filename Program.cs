@@ -7,6 +7,7 @@ string op = Console.ReadLine()!;
 Console.Write("Второ число: ");
 double b = double.Parse(Console.ReadLine()!);
 
+
 if (op == "+")
 {
    Console.WriteLine($"Сбор: {a + b}");
@@ -24,5 +25,12 @@ if (op == "*")
 
 if (op == "/")
 {
-   Console.WriteLine($"Delenie: {a / b}");
+   if (b == 0)
+   {
+      Console.WriteLine("Ne moje na 0 da se deli");
+   }
+   else
+   {
+      Console.WriteLine($"Delenie: {a / b}");
+   }
 }
